@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-agent-ops-platform"
+version = "0.1.0"
+description = "Multi-agent ops platform: a LangGraph supervisor plans tasks, specialist workers run in parallel, a reviewer checks evidence, and writes need human approval. Runs offline with a deterministic fake model."
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Nikhil E" }]
+dependencies = [
+    "langgraph>=1,<2",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "mcp[cli]>=1.0,<2",
+    "pydantic>=2",
+]
+
+[project.scripts]
+multi-agent-ops-platform = "multi_agent_ops_platform.cli:main"
+multi-agent-ops-mcp = "multi_agent_ops_platform.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
